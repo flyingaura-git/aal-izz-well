@@ -45,6 +45,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <canvas id="fx" aria-hidden="true"></canvas>
+<style>
+.bgm{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:10;font:400 1.2rem 'Gochi Hand',cursive;background:var(--paper);border:3px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--ink);padding:.3rem 1rem}
+.bgm[aria-pressed=true]{background:var(--sun)}
+</style>
+<button class="bgm" type="button" aria-pressed="false">♫ Music off</button>
 
 <header class="hero">
 <style>
@@ -143,8 +148,8 @@ h1 b{display:inline-block;font-weight:400;-webkit-text-stroke:3px var(--ink);pai
 .paused .eq i{animation-play-state:paused}
 .music .txt{max-width:24rem}.music h2{text-align:left;margin-bottom:.6rem}
 </style>
-<div class="wrap deck">
-<button class="vinyl" aria-pressed="true" aria-label="Spin the record"></button>
+<div class="wrap deck paused">
+<button class="vinyl" aria-pressed="false" aria-label="Play or pause the music"></button>
 <div class="txt"><h2>Jam with us</h2><p>Two music rooms and a radio station. Hop in, queue something, or let it play while you chat.</p><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 </div>
 </section>
@@ -231,7 +236,44 @@ function room(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b));$('#rt')
 tabs.forEach(b=>b.addEventListener('click',()=>room(b)));room(tabs[0]);
 // record
 const v=$('.vinyl');let nt;const notes=()=>{const r=v.getBoundingClientRect();if(still||r.bottom<0||r.top>H||v.getAttribute('aria-pressed')!=='true')return;add({x:r.x+r.width*Math.random(),y:r.y+20,vx:(Math.random()-.5),vy:-1.6,g:0,a:0,s:1,l:1,d:.012,c:C[Math.random()*5|0],ch:Math.random()<.5?'♪':'♫'})};setInterval(notes,450);
-v.addEventListener('click',()=>{const on=v.getAttribute('aria-pressed')!=='true';v.setAttribute('aria-pressed',on);$('.deck').classList.toggle('paused',!on)});
+// Original lo-fi loop, synthesised in the browser (no audio files)
+function lofi(ac){
+  const f=n=>440*Math.pow(2,(n-69)/12),BEAT=60/76,STEP=BEAT/2;
+  const out=ac.createGain(),lp=ac.createBiquadFilter(),comp=ac.createDynamicsCompressor();
+  lp.type='lowpass';lp.frequency.value=3200;out.connect(lp);lp.connect(comp);comp.connect(ac.destination);
+  const echo=ac.createDelay(1),fb=ac.createGain(),send=ac.createGain();echo.delayTime.value=STEP*1.5;fb.gain.value=.32;send.connect(echo);echo.connect(fb);fb.connect(echo);echo.connect(out);
+  const noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),nd=noise.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+  function tone(t,fr,dur,vol,type,att,dest){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=fr;o.detune.value=Math.random()*8-4;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(out);if(dest)g.connect(dest);o.start(t);o.stop(t+dur+.05)}
+  function hit(t,dur,vol,type,fr){const s=ac.createBufferSource(),g=ac.createGain(),b=ac.createBiquadFilter();s.buffer=noise;b.type=type;b.frequency.value=fr;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(b);b.connect(g);g.connect(out);s.start(t,Math.random()*.5,dur+.02)}
+  function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);g.gain.setValueAtTime(.42,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+.3)}
+  const chords=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]];
+  const tunes=[[76,0,0,72,0,74,0,0],[74,0,71,0,0,67,0,0],[72,0,0,69,0,0,74,72],[71,0,67,0,0,0,0,0]];
+  let step=0,next=0,timer=null;
+  function play(i,t){const bar=(i>>3)%4,s=i%8,c=chords[bar],sw=s%2?STEP*.14:0;t+=sw;
+    if(s===0)c.forEach((n,k)=>tone(t+k*.025,f(n),BEAT*3.8,.055,'triangle',.04));
+    if(s===5)c.slice(1).forEach(n=>tone(t,f(n),BEAT,.03,'triangle',.02));
+    if(s===0||s===5)tone(t,f(c[0]-12),BEAT*1.4,.16,'sine',.02);
+    if(s===0||s===5)kick(t);
+    if(s===2||s===6)hit(t,.16,.11,'bandpass',1800);
+    hit(t,.04,s%2?.035:.055,'highpass',7000);
+    const m=tunes[bar][s];if(m&&(i>>5)%2===0||m&&s<4)tone(t,f(m),BEAT*1.3,.07,'sine',.015,send);
+    if(Math.random()<.5)hit(t+Math.random()*STEP,.008,.03,'highpass',3000)}
+  function schedule(until){while(next<until){play(step++,next);next+=STEP}}
+  return{
+    start(){if(timer)return;ac.resume();next=ac.currentTime+.08;out.gain.cancelScheduledValues(ac.currentTime);out.gain.setValueAtTime(0,ac.currentTime);out.gain.linearRampToValueAtTime(.7,ac.currentTime+1.2);schedule(next+.3);timer=setInterval(()=>schedule(ac.currentTime+1.5),200)},
+    stop(){if(!timer)return;clearInterval(timer);timer=null;ac.suspend()},
+    render(sec){out.gain.value=.7;next=0;schedule(sec)}
+  };
+}
+const mb=$('.bgm');let song=null,playing=false;
+function music(on){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;song=song||lofi(new A());playing=on;on?song.start():song.stop();v.setAttribute('aria-pressed',on);mb.setAttribute('aria-pressed',on);mb.textContent=on?'♫ Music on':'♫ Music off';$('.deck').classList.toggle('paused',!on)}
+function choose(on){music(on);try{localStorage.setItem('aiw-music',on?'on':'off')}catch(e){}}
+mb.addEventListener('click',()=>choose(!playing));v.addEventListener('click',()=>choose(!playing));
+// browsers only allow sound after a visitor's first tap or key press
+function first(e){if(e.target.closest&&e.target.closest('.bgm,.vinyl,.join'))return;removeEventListener('click',first,true);removeEventListener('keydown',first,true);let off=false;try{off=localStorage.getItem('aiw-music')==='off'}catch(x){}if(!off&&!playing)music(true)}
+addEventListener('click',first,true);addEventListener('keydown',first,true);
+document.addEventListener('visibilitychange',()=>{if(playing)document.hidden?song.stop():song.start()});
 // rules
 const rb=$$('.rules button');rb.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const n=$$('.rules [aria-pressed=true]').length;$('#agree').textContent=n===5?'Five stars. You are ready to join.':n+' of 5 starred';if(on){const r=b.getBoundingClientRect();burst(r.right-35,r.y+20,n===5?120:14)}}));
 // reveal
