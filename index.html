@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aal izZ Well India</title>
+<meta name="claude:search" content="One-page website for the Aal izZ Well India Discord community server. Hand-drawn doodle scrapbook look with draggable stickers, voice room picker, spinning record, channel notes and rules. Visitors can copy the invite.">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f3a44;--mint:#e4f6ef;--paper:#fffdf6;--teal:#3f8f94;--coral:#ff6f61;--sun:#ffc23d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mint);color:var(--ink);font:600 1.08rem/1.6 Nunito,system-ui,sans-serif;overflow-x:hidden}
+main,header{overflow:hidden;position:relative}
+h1,h2,h3,.hand{font-family:'Gochi Hand','Comic Sans MS',cursive;font-weight:400;line-height:1.05}
+h2{font-size:clamp(2.6rem,8vw,4.6rem);text-align:center;margin-bottom:1.6rem}
+.wrap{max-width:66rem;margin:0 auto;padding:4.5rem 1.25rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-block;font:400 1.6rem 'Gochi Hand',cursive;padding:.5rem 1.8rem;border:3px solid var(--ink);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;background:var(--coral);color:var(--ink);box-shadow:5px 6px 0 var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.alt{background:var(--paper)}
+.btn:hover{transform:translate(-2px,-3px) rotate(-2deg);box-shadow:8px 10px 0 var(--ink)}
+.btn:active{transform:translate(4px,5px);box-shadow:1px 1px 0 var(--ink)}
+.acts{display:flex;gap:1.1rem;justify-content:center;flex-wrap:wrap}
+:focus-visible{outline:4px solid var(--teal);outline-offset:4px}
+.wave{display:block;width:100%;height:60px;margin-bottom:-1px}
+.js .rv{opacity:0;translate:0 50px;scale:.9;transition:opacity .5s,translate .7s cubic-bezier(.2,1.7,.4,1),scale .7s cubic-bezier(.2,1.7,.4,1),rotate .2s}
+.js .rv.in{opacity:1;translate:0;scale:1}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero">
+<style>
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:5rem 1.25rem}
+.blob{position:absolute;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:morph 14s ease-in-out infinite alternate;z-index:0}
+@keyframes morph{to{border-radius:60% 40% 35% 65%/60% 58% 42% 40%;rotate:40deg}}
+.mid{position:relative;z-index:2;max-width:44rem;pointer-events:none}
+.mid>*{pointer-events:auto}
+.badge{width:92px;height:92px;margin:0 auto .5rem;border-radius:28px;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);background:linear-gradient(#ff9f45 45%,#5f9e3f 46%);display:grid;place-items:center;font:400 2.3rem 'Gochi Hand',cursive;overflow:hidden;position:relative;animation:wob 4s ease-in-out infinite}
+.badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(4.2rem,15vw,9.5rem);display:flex;flex-wrap:wrap;justify-content:center;column-gap:.25em}
+.w{display:flex;white-space:nowrap}
+h1 b{display:inline-block;font-weight:400;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 6px 0 var(--ink);animation:in .8s cubic-bezier(.2,1.8,.4,1) calc(var(--i)*.08s) both,hop 3s ease-in-out calc(1.4s + var(--i)*.12s) infinite}
+@keyframes in{from{opacity:0;transform:translateY(-90px) rotate(30deg) scale(2)}}
+@keyframes hop{0%,70%,100%{translate:0 0;rotate:0deg}78%{translate:0 -18px;rotate:-7deg}86%{translate:0 0;rotate:4deg}}
+.under{width:min(90%,26rem);display:block;margin:-.2rem auto .6rem}
+.under path{stroke-dasharray:600;animation:draw 1.4s .9s both}
+@keyframes draw{from{stroke-dashoffset:600}}
+.hero p{font-size:1.25rem;margin:0 auto 1.4rem;max-width:30rem}
+.count{display:flex;justify-content:center;gap:1.4rem;margin-top:1.6rem;font-weight:800;flex-wrap:wrap}
+.count i{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:#2faa62;margin-right:.4rem;animation:ping 1.6s infinite}
+@keyframes ping{from{box-shadow:0 0 0 0 #2faa6299}to{box-shadow:0 0 0 12px #2faa6200}}
+.stk{position:absolute;z-index:1;cursor:grab;touch-action:none;rotate:var(--r);filter:drop-shadow(4px 6px 0 #1f3a4422)}
+.stk:active{cursor:grabbing;scale:1.15;z-index:5}
+.stk>div{animation:wob 5s ease-in-out infinite}
+.stk:nth-of-type(2n)>div{animation-delay:-2.3s;animation-duration:4s}
+.stk svg{width:100%;display:block;overflow:visible}
+.steam{animation:steam 2s ease-in-out infinite}
+@keyframes steam{50%{opacity:.2;translate:0 -8px}}
+@keyframes wob{50%{translate:0 -16px;rotate:6deg}}
+.drag{margin-top:1rem;font:400 1.25rem 'Gochi Hand',cursive;opacity:.8}
+@media (max-width:700px){.stk.x{display:none}.stk{opacity:.95}.hero{padding:8rem 1.25rem 9rem}.stk:nth-of-type(1){top:3%!important}.stk:nth-of-type(3),.stk:nth-of-type(7){top:86%!important}.stk:nth-of-type(8){top:89%!important;left:45%!important}.stk:nth-of-type(10){top:4%!important;left:80%!important}}
+</style>
+<div class="blob" style="width:38rem;height:38rem;background:#bfe8df;left:-12rem;top:-10rem"></div>
+<div class="blob" style="width:30rem;height:30rem;background:#ffe29a;right:-9rem;bottom:-6rem"></div>
+<div class="blob" style="width:16rem;height:16rem;background:#ffc4bb;right:12%;top:-6rem"></div>
+<div class="stk " style="left:5%;top:14%;width:clamp(82px,12.5vw,150px);--r:-12deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 30h44c14 0 22 34 18 44-5 10-16-2-22-10H32c-6 8-17 20-22 10-4-10 4-44 18-44Z" fill="#8fa3ad"/><path d="M30 40v16M22 48h16"/><circle cx="68" cy="43" r="4" fill="#ff7b6b"/><circle cx="76" cy="52" r="4" fill="#ffc23d"/></svg></div></div><div class="stk x" style="left:15%;top:42%;width:clamp(66px,10.0vw,120px);--r:6deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 14c24 0 42 13 42 30S74 74 50 74q-7 0-13-2L16 86l6-22C13 58 8 52 8 44c0-17 18-30 42-30Z" fill="#ffd45c"/><text x="50" y="55" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="32" fill="#1f3a44" stroke="none">Yo!</text></svg></div></div><div class="stk " style="left:4%;top:68%;width:clamp(74px,11.2vw,135px);--r:10deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 62V50a32 32 0 0 1 64 0v12"/><rect x="10" y="56" width="20" height="30" rx="10" fill="#ff8f6b"/><rect x="70" y="56" width="20" height="30" rx="10" fill="#ff8f6b"/></svg></div></div><div class="stk x" style="left:20%;top:74%;width:clamp(58px,8.8vw,105px);--r:-6deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 40h46v38c0 8-6 12-12 12H34c-6 0-12-4-12-12Z" fill="#ffc23d"/><path d="M68 48h6c14 0 12 24-6 24"/><path class="steam" d="M36 30q-8-8 0-16M52 30q-8-8 0-16"/></svg></div></div><div class="stk x" style="left:82%;top:13%;width:clamp(61px,9.2vw,110px);--r:9deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="16" y="42" width="68" height="46" rx="5" fill="#ff7b6b"/><rect x="10" y="30" width="80" height="16" rx="4" fill="#ff9d8f"/><path d="M50 30v58M50 30C30 30 26 8 40 12s10 18 10 18 0-14 10-18 10 18-10 18"/></svg></div></div><div class="stk x" style="left:76%;top:38%;width:clamp(69px,10.4vw,125px);--r:-7deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 14c24 0 42 13 42 30 0 10-6 18-15 23l7 19-22-12h-12C26 74 8 61 8 44s18-30 42-30Z" fill="#b9e6df"/><text x="50" y="54" text-anchor="middle" font-family="Gochi Hand,cursive" font-size="29" fill="#1f3a44" stroke="none">Hala!</text></svg></div></div><div class="stk " style="left:86%;top:62%;width:clamp(85px,12.9vw,155px);--r:8deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 42 86 14M80 8l12 12"/><path d="M54 38c10 8 8 18-2 20-6 2-4 8-6 16-4 16-28 20-36 8S4 54 22 50c10-2 12-2 16-8 4-8 10-10 16-4Z" fill="#f0a35e"/><circle cx="34" cy="66" r="8" fill="#1f3a44"/></svg></div></div><div class="stk " style="left:73%;top:74%;width:clamp(47px,7.1vw,85px);--r:-14deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 72V20l44-8v52"/><ellipse cx="26" cy="74" rx="12" ry="9" fill="#ff7b6b"/><ellipse cx="70" cy="66" rx="12" ry="9" fill="#ff7b6b"/></svg></div></div><div class="stk x" style="left:26%;top:13%;width:clamp(31px,4.7vw,56px);--r:0deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></div></div><div class="stk " style="left:71%;top:13%;width:clamp(24px,3.7vw,44px);--r:20deg"><div><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></div></div>
+<div class="mid">
+<div class="badge">AiW<img src="https://cdn.discordapp.com/icons/1524728363573448765/3d7758e48af9b8abf5510a294c29ffd8.png?size=256" alt="" onerror="this.remove()"></div>
+<h1 aria-label="Aal izZ Well"><span class="w" aria-hidden="true"><b style="--i:0;color:#3f8f94">A</b><b style="--i:1;color:#3f8f94">a</b><b style="--i:2;color:#3f8f94">l</b></span><span class="w" aria-hidden="true"><b style="--i:3;color:#ff6f61">i</b><b style="--i:4;color:#ff6f61">z</b><b style="--i:5;color:#ff6f61">Z</b></span><span class="w" aria-hidden="true"><b style="--i:6;color:#e8940c">W</b><b style="--i:7;color:#e8940c">e</b><b style="--i:8;color:#e8940c">l</b><b style="--i:9;color:#e8940c">l</b></span></h1>
+<svg class="under" viewBox="0 0 400 24" aria-hidden="true"><path d="M6 16C90 2 150 22 220 12s120-8 174 2" fill="none" stroke="#ff6f61" stroke-width="7" stroke-linecap="round"/></svg>
+<p>An Indian community server for meeting people, voice chats, games, music and late, lazy chilling.</p>
+<div class="acts"><a class="btn join" href="https://discord.gg/aiw" target="_blank" rel="noopener">Join the server</a><button class="btn alt copy" type="button">Copy invite</button></div>
+<div class="count"><span><i></i><span id="on">119</span> online</span><span><span id="all">649</span> members</span></div>
+<div class="drag">psst, the doodles are draggable</div>
+</div>
+</header>
+
+<main>
+<div class="tapes" aria-hidden="true">
+<style>
+.tapes{padding:2.5rem 0;margin:0 -3vw}
+.tp{border-block:3px solid var(--ink);overflow:hidden;font:400 2rem 'Gochi Hand',cursive}
+.tp div{display:flex;align-items:center;width:max-content;animation:run 30s linear infinite}
+.tp span{padding:.3rem 1.2rem;white-space:nowrap}
+.tp svg{width:34px;height:34px}
+.tp.a{background:var(--sun);rotate:-3deg;position:relative;z-index:1}
+.tp.b{background:var(--coral);rotate:2deg;margin-top:-1.2rem}
+.tp.b div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+</style>
+<div class="tp a"><div><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></div></div>
+<div class="tp b"><div><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Socialize</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Chilling</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Hangout</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Gaming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Giveaways</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg><span>Jamming</span><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></div></div>
+</div>
+
+<section class="wrap rooms">
+<style>
+.tabs{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
+.tabs button{font:400 1.5rem 'Gochi Hand',cursive;background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:.2rem 1.4rem;transition:.2s}
+.tabs button[aria-selected=true]{background:var(--sun);box-shadow:4px 4px 0 var(--ink);rotate:-3deg}
+.room{background:var(--paper);border:3px solid var(--ink);border-radius:30px;box-shadow:9px 10px 0 var(--teal);padding:2rem;text-align:center;max-width:44rem;margin:auto}
+.room h3{font-size:2.2rem}
+.seats{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:1.4rem;min-height:3.4rem}
+.seats svg{width:44px;animation:seat .5s cubic-bezier(.2,2,.4,1) both,bob 2.4s ease-in-out infinite}
+@keyframes seat{from{scale:0}}
+@keyframes bob{50%{translate:0 -6px}}
+</style>
+<h2>Pick your voice room</h2>
+<div class="tabs" role="tablist" aria-label="Voice rooms"><button role="tab" aria-selected="true" data-n="25" data-t="Chilling rooms" data-d="Big open voice rooms with space for 25. Walk in, say hi, or just listen.">Chill</button><button role="tab" aria-selected="false" data-n="2" data-t="Duo rooms" data-d="A private-sized room for you and one friend.">Duo</button><button role="tab" aria-selected="false" data-n="3" data-t="Trio rooms" data-d="Three seats, for the talk that needs one more.">Trio</button><button role="tab" aria-selected="false" data-n="4" data-t="Squad rooms" data-d="Four seats. Queue up and play.">Squad</button></div>
+<div class="room rv" role="tabpanel"><h3 id="rt"></h3><p id="rd"></p><div class="seats" id="seats"></div></div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C150 0 300 70 480 35S800 0 960 35s330 35 480 0V80H0Z" fill="#1f3a44"/></svg>
+<section class="music">
+<style>
+.music{background:var(--ink);color:var(--paper)}
+.deck{display:flex;gap:3rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.vinyl{width:min(70vw,19rem);aspect-ratio:1;border-radius:50%;border:4px solid var(--paper);padding:0;background:repeating-radial-gradient(circle,#111 0 3px,#2b2b33 4px 6px);position:relative;animation:spin 3s linear infinite;box-shadow:0 0 0 12px #ffffff12,0 0 60px #ffc23d55}
+.vinyl::after{content:"AiW";position:absolute;inset:31%;border-radius:50%;background:conic-gradient(var(--coral),var(--sun),#7fd1c4,var(--coral));color:var(--ink);display:grid;place-items:center;font:400 2rem 'Gochi Hand',cursive}
+.vinyl[aria-pressed=false]{animation-play-state:paused}
+@keyframes spin{to{rotate:1turn}}
+.eq{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:1.4rem}
+.eq i{width:11px;height:100%;border:2px solid var(--paper);border-radius:8px;background:var(--coral);transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+.eq i:nth-child(3n){background:var(--sun);animation-duration:.6s;animation-delay:-.4s}.eq i:nth-child(3n+1){background:#7fd1c4;animation-duration:1.2s;animation-delay:-.7s}
+@keyframes eq{from{transform:scaleY(.15)}}
+.paused .eq i{animation-play-state:paused}
+.music .txt{max-width:24rem}.music h2{text-align:left;margin-bottom:.6rem}
+</style>
+<div class="wrap deck">
+<button class="vinyl" aria-pressed="true" aria-label="Spin the record"></button>
+<div class="txt"><h2>Jam with us</h2><p>Two music rooms and a radio station. Hop in, queue something, or let it play while you chat.</p><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+</section>
+<svg class="wave" style="transform:scaleY(-1);margin:-1px 0 0" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C150 0 300 70 480 35S800 0 960 35s330 35 480 0V80H0Z" fill="#1f3a44"/></svg>
+
+<section class="wrap">
+<style>
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:2rem}
+.note{background:var(--bg);border:3px solid var(--ink);border-radius:6px 6px 30px 6px;padding:1.8rem 1.2rem 1.2rem;rotate:var(--r);box-shadow:6px 8px 0 #1f3a4433;position:relative}
+.note::before{content:"";position:absolute;top:-14px;left:calc(50% - 45px);width:90px;height:28px;background:#fff9;border:1px solid #1f3a4433;rotate:-4deg}
+.js .note.in:hover{rotate:0deg;scale:1.06;z-index:2}
+.note h3{font-size:1.9rem;margin-bottom:.5rem}
+.note ul{list-style:none}
+.note li{display:flex;gap:.4rem;align-items:baseline;transition:translate .2s}
+.note li:hover{translate:8px 0}
+.note small{margin-left:auto;font-size:.82rem;text-align:right;opacity:.85}
+</style>
+<h2>Around the server</h2>
+<div class="board"><article class="note rv" style="--bg:#bfe8df;--r:-2deg"><h3>Start here</h3><ul><li><span>#</span> <b>announc</b><small>updates</small></li><li><span>#</span> <b>rules</b><small>the basics</small></li><li><span>#</span> <b>website</b><small>you are here</small></li></ul></article><article class="note rv" style="--bg:#ffe29a;--r:1.5deg"><h3>Talk</h3><ul><li><span>#</span> <b>chat</b><small>main lounge</small></li><li><span>#</span> <b>media</b><small>clips and pics</small></li><li><span>#</span> <b>walls</b><small>wallpapers</small></li><li><span>#</span> <b>cmdzzz</b><small>bot commands</small></li></ul></article><article class="note rv" style="--bg:#ffc4bb;--r:-1deg"><h3>Silly corner</h3><ul><li><span>#</span> <b>tnd</b><small>party games</small></li><li><span>#</span> <b>uwu</b><small>soft chaos</small></li><li><span>#</span> <b>ship</b><small>matchmaking jokes</small></li></ul></article><article class="note rv" style="--bg:#d9ccff;--r:2deg"><h3>Perks and help</h3><ul><li><span>#</span> <b>gwy</b><small>giveaways</small></li><li><span>#</span> <b>invs</b><small>invites</small></li><li><span>#</span> <b>ticket</b><small>support</small></li><li><span>#</span> <b>staff apply</b><small>join the team</small></li></ul></article></div>
+</section>
+
+<section class="wrap poster rv" id="poster" hidden>
+<style>
+.poster figure{background:var(--paper);border:3px solid var(--ink);padding:14px 14px 4px;rotate:-2deg;box-shadow:10px 12px 0 var(--teal);max-width:50rem;margin:auto;text-align:center}
+.poster img{width:100%;display:block}
+.poster figcaption{font:400 1.7rem 'Gochi Hand',cursive}
+</style>
+<figure><img alt="Aal izZ Well community server poster" data-src="https://cdn.discordapp.com/splashes/1524728363573448765/257b05181048467059f19137da7fa7d9.jpg?size=2048"><figcaption>our corner of Discord</figcaption></figure>
+</section>
+
+<section class="wrap rules">
+<style>
+.rules ul{list-style:none;max-width:40rem;margin:auto;display:grid;gap:1rem}
+.rules button{width:100%;text-align:left;background:var(--paper);border:3px solid var(--ink);border-radius:18px 225px 18px 255px/255px 18px 225px 18px;padding:1rem 4rem 1rem 1.4rem;position:relative;transition:.2s}
+.rules button:hover{rotate:-1deg;background:#fff3c9}
+.rules i{position:absolute;right:1rem;top:50%;translate:0 -50%;width:38px;scale:0;rotate:-90deg;transition:.45s cubic-bezier(.2,2,.4,1)}
+.rules i svg{width:100%;display:block}
+.rules [aria-pressed=true]{background:#d6f3e6}
+.rules [aria-pressed=true] i{scale:1;rotate:0deg}
+#agree{text-align:center;margin-top:1.4rem;font:400 1.6rem 'Gochi Hand',cursive}
+</style>
+<h2>House rules</h2>
+<ul><li class="rv"><button aria-pressed="false">Respect everyone. No hate speech, harassment or toxicity.<i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></i></button></li><li class="rv"><button aria-pressed="false">Keep it clean. No NSFW, gore or malicious links.<i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></i></button></li><li class="rv"><button aria-pressed="false">No self-promotion, spam or DM advertising.<i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></i></button></li><li class="rv"><button aria-pressed="false">Use the right channel for games, media and bot commands.<i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></i></button></li><li class="rv"><button aria-pressed="false">Follow Discord's Terms of Service and listen to staff.<i aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#1f3a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m50 8 12 28 30 3-23 20 7 31-26-17-26 17 7-31L8 39l30-3Z" fill="#ffc23d"/></svg></i></button></li></ul>
+<p id="agree" aria-live="polite">Tap each one to give it a star.</p>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40C150 0 300 70 480 35S800 0 960 35s330 35 480 0V80H0Z" fill="#ff6f61"/></svg>
+<section class="end">
+<style>
+.end{background:var(--coral);text-align:center}
+.end .btn{background:var(--sun)}.end .btn.alt{background:var(--paper)}
+.end h2{font-size:clamp(3rem,11vw,7rem)}
+.end p{margin-bottom:1.6rem;font-size:1.25rem}
+.end small{display:block;margin-top:3rem}
+</style>
+<div class="wrap">
+<h2 class="rv">Come sit with us</h2>
+<p>We are also looking for active staff. Join, then open the staff apply channel.</p>
+<div class="acts"><a class="btn join" href="https://discord.gg/aiw" target="_blank" rel="noopener">Join the server</a><button class="btn alt copy" type="button">Copy invite</button></div>
+<small>discord.gg/aiw · Stay chill. Play fair. Aal izZ Well.</small>
+</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// confetti and doodle trail
+const cv=$('#fx'),x=cv.getContext('2d'),C=['#ff6f61','#ffc23d','#3f8f94','#8a6fe0','#2faa62'];let bits=[],run=false,W,H;
+function size(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+function add(o){bits.push(o);if(!run){run=true;requestAnimationFrame(tick)}}
+function burst(px,py,n=50){if(still)return;for(let i=0;i<n;i++)add({x:px,y:py,vx:(Math.random()-.5)*13,vy:-Math.random()*11-2,g:.35,a:Math.random()*7,s:6+Math.random()*9,l:1,d:.011,c:C[i%5],t:i%3})}
+function tick(){x.clearRect(0,0,W,H);bits=bits.filter(b=>(b.l-=b.d)>0&&b.y<H+30);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.a+=.12;x.save();x.translate(b.x,b.y);x.rotate(b.a);x.globalAlpha=Math.min(1,b.l*2);x.fillStyle=x.strokeStyle=b.c;x.lineWidth=3;
+if(b.ch){x.font='28px "Gochi Hand",cursive';x.rotate(-b.a);x.fillText(b.ch,0,0)}else if(b.t==0)x.fillRect(-b.s/2,-b.s/4,b.s,b.s/2);else if(b.t==1){x.beginPath();x.arc(0,0,b.s/3,0,7);x.fill()}else{x.beginPath();x.moveTo(-b.s,0);x.quadraticCurveTo(-b.s/2,-b.s,0,0);x.quadraticCurveTo(b.s/2,b.s,b.s,0);x.stroke()}x.restore()}
+if(bits.length)requestAnimationFrame(tick);else run=false}
+let lx=0,ly=0;addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse'||Math.hypot(e.clientX-lx,e.clientY-ly)<28)return;lx=e.clientX;ly=e.clientY;add({x:lx,y:ly,vx:0,vy:.4,g:0,a:Math.random()*7,s:6,l:.6,d:.02,c:C[Math.random()*5|0],t:2})});
+// draggable stickers
+$$('.stk').forEach(s=>{let ox=0,oy=0,sx,sy;s.addEventListener('pointerdown',e=>{e.preventDefault();s.setPointerCapture(e.pointerId);sx=e.clientX-ox;sy=e.clientY-oy});s.addEventListener('pointermove',e=>{if(!s.hasPointerCapture(e.pointerId))return;ox=e.clientX-sx;oy=e.clientY-sy;s.style.translate=ox+'px '+oy+'px'});s.addEventListener('pointerup',e=>burst(e.clientX,e.clientY,14))});
+// join and copy
+$$('.join').forEach(a=>a.addEventListener('click',e=>burst(e.clientX,e.clientY,90)));
+$$('.copy').forEach(c=>c.addEventListener('click',async()=>{const r=c.getBoundingClientRect();burst(r.x+r.width/2,r.y);try{await navigator.clipboard.writeText('https://discord.gg/aiw');c.textContent='Invite copied'}catch(e){c.textContent='discord.gg/aiw'}setTimeout(()=>c.textContent='Copy invite',2500)}));
+// voice rooms
+const tabs=$$('.tabs button'),face=c=>`<svg viewBox="0 0 44 44" fill="none" stroke="#1f3a44" stroke-width="3" stroke-linecap="round"><circle cx="22" cy="22" r="19" fill="${c}"/><path d="M15 18v1M29 18v1M14 27q8 8 16 0"/></svg>`;
+function room(b){tabs.forEach(t=>t.setAttribute('aria-selected',t===b));$('#rt').textContent=b.dataset.t;$('#rd').textContent=b.dataset.d;$('#seats').innerHTML=Array.from({length:+b.dataset.n},(_,i)=>face(['#ffc23d','#ff9d8f','#9fdcd0','#d9ccff'][i%4]).replace('<svg ',`<svg style="animation-delay:${i*.04}s,${.5+i*.15}s" `)).join('')}
+tabs.forEach(b=>b.addEventListener('click',()=>room(b)));room(tabs[0]);
+// record
+const v=$('.vinyl');let nt;const notes=()=>{const r=v.getBoundingClientRect();if(still||r.bottom<0||r.top>H||v.getAttribute('aria-pressed')!=='true')return;add({x:r.x+r.width*Math.random(),y:r.y+20,vx:(Math.random()-.5),vy:-1.6,g:0,a:0,s:1,l:1,d:.012,c:C[Math.random()*5|0],ch:Math.random()<.5?'♪':'♫'})};setInterval(notes,450);
+v.addEventListener('click',()=>{const on=v.getAttribute('aria-pressed')!=='true';v.setAttribute('aria-pressed',on);$('.deck').classList.toggle('paused',!on)});
+// rules
+const rb=$$('.rules button');rb.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);const n=$$('.rules [aria-pressed=true]').length;$('#agree').textContent=n===5?'Five stars. You are ready to join.':n+' of 5 starred';if(on){const r=b.getBoundingClientRect();burst(r.right-35,r.y+20,n===5?120:14)}}));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.07+'s';io.observe(el)});
+// server poster and live counts (stay at the fallback if Discord can't be reached)
+const im=$('#poster img');im.onload=()=>{$('#poster').hidden=false};im.src=im.dataset.src;
+fetch('https://discord.com/api/v10/invites/aiw?with_counts=true').then(r=>r.json()).then(d=>{if(d.approximate_member_count){$('#on').textContent=d.approximate_presence_count;$('#all').textContent=d.approximate_member_count}}).catch(()=>{});
+</script>
+</body>
+</html>
